@@ -7,10 +7,10 @@ print("***  Fonction 4 " )
 def freq_text( clear_text:str )->list:
   freq = {}
   for letter in clear_text:
-      if letter in freq:
-         freq[letter] += 1
-      else:
-            freq[letter] = 1
+    if letter in freq:
+      freq[letter] += 1
+    else:
+      freq[letter] = 1
   return sorted(freq.items(), key=lambda item : item[1], reverse=True)
   
 print( "*** Fonction 5" )
@@ -18,11 +18,11 @@ def freq_cipher( encrypted_text:bytes ) ->list:
   freq = {}
   for index in range(len(encrypted_text)):
     if index%2 == 0:
-       bin_char = encrypted_text[index:index+2]
-    if bin_char in freq:
-       freq[bin_char] += 1
-    else:
-           freq[bin_char] = 1
+      bin_char = encrypted_text[index:index+2]
+      if bin_char in freq:
+        freq[bin_char] += 1
+      else:
+        freq[bin_char] = 1
   return sorted(freq.items(), key=lambda item : item[1], reverse=True)
 
 print( "*** Fonction 6")
