@@ -19,6 +19,9 @@ def decrypt(cipher_text, key):
         if 'a' <= char <= 'z':
             shifted = (ord(char) - ord('a') - key) % 26
             clear_text += chr(shifted + ord('a'))
+        elif 'A' <= char <= 'Z':
+            shifted = (ord(char) - ord('A') - key) % 26
+            clear_text += chr(shifted + ord('A'))
         else:
             clear_text += char
     return clear_text
