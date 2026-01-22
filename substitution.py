@@ -5,46 +5,46 @@ import textwrap
 
 print("***  Fonction 4 " ) 
 def freq_text( clear_text:str )->list:
-  freq = {}
-  for letter in clear_text:
-    if letter in freq:
-      freq[letter] += 1
-    else:
-      freq[letter] = 1
-  return sorted(freq.items(), key=lambda item : item[1], reverse=True)
+    freq = {}
+    for letter in clear_text:
+        if letter in freq:
+            freq[letter] += 1
+        else:
+            freq[letter] = 1
+    return sorted(freq.items(), key=lambda item : item[1], reverse=True)
   
 print( "*** Fonction 5" )
 def freq_cipher( encrypted_text:bytes ) ->list:
-  freq = {}
-  for index in range(len(encrypted_text)):
-    if index%2 == 0:
-      bin_char = encrypted_text[index:index+2]
-      if bin_char in freq:
-        freq[bin_char] += 1
-      else:
-        freq[bin_char] = 1
-  return sorted(freq.items(), key=lambda item : item[1], reverse=True)
+    freq = {}
+    for index in range(len(encrypted_text)):
+        if index%2 == 0:
+            bin_char = encrypted_text[index:index+2]
+            if bin_char in freq:
+                freq[bin_char] += 1
+            else:
+                freq[bin_char] = 1
+    return sorted(freq.items(), key=lambda item : item[1], reverse=True)
 
 print( "*** Fonction 6")
 def build_decryption_key( freq_clear_text:list, freq_cipher_text:list, key_size:int):
-  decryption_key = {}
+    decryption_key = {}
     for i in range(key_size):
-      clear_char = freq_clear_text[i][0]
-      cipher_char = freq_cipher_text[i][0]
-      decryption_key[cipher_char] = clear_char
+        clear_char = freq_clear_text[i][0]
+        cipher_char = freq_cipher_text[i][0]
+        decryption_key[cipher_char] = clear_char
     return decryption_key
 
 print( "*** Fonction 7")
 def guess_clear_text( encrypted_text:bytes, decryption_key:dict )  -> str:
-  clear_text = ""
-  for index in range(len(encrypted_text)):
-    if index%2 == 0:
-      bin_char = encrypted_text[index:index+2]
-      if bin_char in decryption_key:
-        clear_text += decryption_key[bin_char]
-      else:
-        clear_text += "%s" % bin_char
-  return clear_text
+    clear_text = ""
+    for index in range(len(encrypted_text)):
+        if index%2 == 0:
+            bin_char = encrypted_text[index:index+2]
+            if bin_char in decryption_key:
+                clear_text += decryption_key[bin_char]
+            else:
+                clear_text += "%s" % bin_char
+    return clear_text
 
 if __name__ == '__main__':
   with open( "cipher_text_1.bin", 'br') as f:
