@@ -14,17 +14,8 @@ def encrypt(clear_text, key):
 
 
 def decrypt(cipher_text, key):
-    clear_text = ""
-    for char in cipher_text:
-        if 'a' <= char <= 'z':
-            shifted = (ord(char) - ord('a') - key) % 26
-            clear_text += chr(shifted + ord('a'))
-        elif 'A' <= char <= 'Z':
-            shifted = (ord(char) - ord('A') - key) % 26
-            clear_text += chr(shifted + ord('A'))
-        else:
-            clear_text += char
-    return clear_text
+    return encrypt(cipher_text, -key)
+    
 
 def brute_force( intercepted_message ):
     brute_force_dict = {}
